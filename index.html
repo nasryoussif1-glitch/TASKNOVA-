@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASKNOVA | Smart Task Manager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#080b18;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    height:75px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #20243a;
+    background:#0b1020;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#a78bfa;
+}
+
+.logo span{
+    color:white;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    color:#aaaec4;
+    text-decoration:none;
+    font-size:14px;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:#a78bfa;
+}
+
+.container{
+    width:86%;
+    max-width:1400px;
+    margin:40px auto;
+}
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+    gap:15px;
+}
+
+.welcome h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#858ba5;
+}
+
+.btn{
+    background:linear-gradient(135deg,#8b5cf6,#6366f1);
+    color:white;
+    border:0;
+    padding:13px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn:hover{
+    opacity:.85;
+    transform:translateY(-2px);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:35px;
+}
+
+.stat{
+    background:#11172b;
+    border:1px solid #242b46;
+    border-radius:16px;
+    padding:25px;
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:translateY(-5px);
+    border-color:#8b5cf6;
+}
+
+.stat p{
+    color:#9298b1;
+    font-size:13px;
+}
+
+.stat h2{
+    font-size:30px;
+    margin-top:15px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.tasks{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.task{
+    background:#11172b;
+    border:1px solid #242b46;
+    padding:22px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.task:hover{
+    border-color:#8b5cf6;
+    transform:translateY(-3px);
+}
+
+.task h3{
+    margin-bottom:12px;
+    font-size:17px;
+}
+
+.task p{
+    color:#9298b1;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:11px;
+    margin-bottom:15px;
+}
+
+.high{background:#54202c;color:#ff879b;}
+.medium{background:#49391b;color:#ffcf72;}
+.low{background:#183e39;color:#72e6bd;}
+
+.task-actions{
+    display:flex;
+    gap:10px;
+}
+
+.task-actions button{
+    flex:1;
+    padding:9px;
+    border-radius:7px;
+    border:0;
+    cursor:pointer;
+    background:#252d49;
+    color:white;
+}
+
+.task-actions button:hover{
+    background:#7450d8;
+}
+
+.completed{
+    opacity:.55;
+}
+
+.completed h3{
+    text-decoration:line-through;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:10;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal-box{
+    background:#11172b;
+    padding:30px;
+    border:1px solid #353b59;
+    border-radius:18px;
+    width:100%;
+    max-width:430px;
+}
+
+.modal-box h2{
+    margin-bottom:20px;
+}
+
+input,select{
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:1px solid #303752;
+    border-radius:9px;
+    background:#080e20;
+    color:white;
+    outline:none;
+}
+
+input:focus,select:focus{
+    border-color:#8b5cf6;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    color:#aaa;
+    font-size:22px;
+}
+
+.admin-section{
+    display:none;
+    margin-top:40px;
+    background:#11172b;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #8b5cf6;
+}
+
+.admin-section h2{
+    margin-bottom:20px;
+    color:#a78bfa;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #303752;
+    font-size:13px;
+}
+
+th{
+    color:#a78bfa;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#656c87;
+    border-top:1px solid #20243a;
+    margin-top:60px;
+}
+
+@media(max-width:900px){
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .tasks{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    header{
+        padding:0 5%;
+    }
+
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:11px;
+    }
+
+    .container{
+        width:90%;
+    }
+
+    .welcome{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .welcome h1{
+        font-size:23px;
+    }
+
+    .stats{
+        gap:10px;
+    }
+
+    .stat{
+        padding:17px;
+    }
+
+    .stat h2{
+        font-size:24px;
+    }
+
+    .tasks{
+        grid-template-columns:1fr;
+    }
+
+    table{
+        min-width:550px;
+    }
+
+    .table-container{
+        overflow-x:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">TASK<span>NOVA</span></div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#tasks">My Tasks</a>
+<a href="#stats">Statistics</a>
+<a href="#" id="adminLink" style="display:none" onclick="showAdmin()">Admin</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="welcome">
+
+<div>
+<h1>Welcome to TASKNOVA 🚀</h1>
+<p>Organize your work. Manage your time. Achieve more.</p>
+</div>
+
+<button class="btn" onclick="openModal()">+ New Task</button>
+
+</div>
+
+<div class="stats" id="stats">
+
+<div class="stat">
+<p>Total Tasks</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="stat">
+<p>Completed Tasks</p>
+<h2 id="done">0</h2>
+</div>
+
+<div class="stat">
+<p>Pending Tasks</p>
+<h2 id="pending">0</h2>
+</div>
+
+<div class="stat">
+<p>Completion Rate</p>
+<h2 id="rate">0%</h2>
+</div>
+
+</div>
+
+<div class="section-title" id="tasks">
+<h2>My Tasks</h2>
+</div>
+
+<div class="tasks" id="taskList"></div>
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="admin-section" id="admin">
+
+<h2>⚡ TASKNOVA ADMIN PANEL</h2>
+
+<div class="stats">
+
+<div class="stat">
+<p>Total Users</p>
+<h2 id="usersCount">0</h2>
+</div>
+
+<div class="stat">
+<p>Total Tasks</p>
+<h2 id="adminTasks">0</h2>
+</div>
+
+<div class="stat">
+<p>Completed Tasks</p>
+<h2 id="adminDone">0</h2>
+</div>
+
+<div class="stat">
+<p>Pending Tasks</p>
+<h2 id="adminPending">0</h2>
+</div>
+
+</div>
+
+<h3 style="margin:25px 0">Registered Users</h3>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>User Name</th>
+<th>Email</th>
+<th>Tasks</th>
+</tr>
+</thead>
+<tbody id="usersTable"></tbody>
+</table>
+</div>
+
+<h3 style="margin:30px 0 15px">All User Tasks</h3>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Task</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="adminTaskTable"></tbody>
+</table>
+</div>
+
+</div>
+
+</div>
+
+<!-- ADD TASK MODAL -->
+
+<div class="modal" id="taskModal">
+
+<div class="modal-box">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>New Task</h2>
+
+<input id="taskName" placeholder="Task name">
+
+<input id="taskDesc" placeholder="Task description">
+
+<select id="priority">
+<option value="high">High Priority</option>
+<option value="medium">Medium Priority</option>
+<option value="low">Low Priority</option>
+</select>
+
+<input type="date" id="deadline">
+
+<button class="btn" style="width:100%" onclick="addTask()">
+Save Task
+</button>
+
+</div>
+</div>
+
+<footer>
+© 2026 TASKNOVA. All Rights Reserved.
+</footer>
+
+<script>
+
+// ==================================
+// TASKNOVA CONFIGURATION
+// ==================================
+
+// ضع بريد حساب المالك هنا
+const ADMIN_EMAIL = "YOUR_EMAIL@gmail.com";
+
+// بيانات تجريبية محلية
+let tasks = JSON.parse(localStorage.getItem("tasknova_tasks")) || [];
+
+let currentUser = localStorage.getItem("tasknova_user");
+
+if(!currentUser){
+    currentUser = prompt("Enter your name to start using TASKNOVA:") || "Guest";
+    localStorage.setItem("tasknova_user",currentUser);
+}
+
+function save(){
+    localStorage.setItem("tasknova_tasks",JSON.stringify(tasks));
+}
+
+function openModal(){
+    document.getElementById("taskModal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("taskModal").style.display="none";
+}
+
+function addTask(){
+
+    let name=document.getElementById("taskName").value;
+    let desc=document.getElementById("taskDesc").value;
+    let priority=document.getElementById("priority").value;
+    let deadline=document.getElementById("deadline").value;
+
+    if(!name.trim()){
+        alert("Please enter task name!");
+        return;
+    }
+
+    tasks.push({
+        id:Date.now(),
+        name:name,
+        desc:desc,
+        priority:priority,
+        deadline:deadline,
+        done:false,
+        user:currentUser
+    });
+
+    save();
+    render();
+
+    document.getElementById("taskName").value="";
+    document.getElementById("taskDesc").value="";
+    closeModal();
+}
+
+function deleteTask(id){
+
+    if(!confirm("Delete this task?"))return;
+
+    tasks=tasks.filter(t=>t.id!==id);
+
+    save();
+    render();
+}
+
+function completeTask(id){
+
+    let task=tasks.find(t=>t.id===id);
+
+    if(task){
+        task.done=!task.done;
+    }
+
+    save();
+    render();
+}
+
+function render(){
+
+    let list=document.getElementById("taskList");
+
+    let myTasks=tasks.filter(t=>t.user===currentUser);
+
+    list.innerHTML="";
+
+    myTasks.forEach(task=>{
+
+        list.innerHTML+=`
+
+        <div class="task ${task.done?'completed':''}">
+
+        <span class="badge ${task.priority}">
+        ${task.priority.toUpperCase()}
+        </span>
+
+        <h3>${escapeHTML(task.name)}</h3>
+
+        <p>${escapeHTML(task.desc)}</p>
+
+        <p>📅 ${task.deadline || "No deadline"}</p>
+
+        <div class="task-actions">
+
+        <button onclick="completeTask(${task.id})">
+        ${task.done?'Undo':'Complete'}
+        </button>
+
+        <button onclick="deleteTask(${task.id})">
+        Delete
+        </button>
+
+        </div>
+
+        </div>
+
+        `;
+    });
+
+    let total=myTasks.length;
+    let done=myTasks.filter(t=>t.done).length;
+    let pending=total-done;
+
+    document.getElementById("total").innerText=total;
+    document.getElementById("done").innerText=done;
+    document.getElementById("pending").innerText=pending;
+
+    document.getElementById("rate").innerText=
+    total?Math.round(done/total*100)+"%":"0%";
+
+}
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,function(c){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[c];
+    });
+}
+
+// ==================================
+// ADMIN PANEL
+// ==================================
+
+function showAdmin(){
+
+    if(currentUser!==ADMIN_EMAIL){
+        alert("Access Denied!");
+        return;
+    }
+
+    document.getElementById("admin").style.display="block";
+
+    let users=[...new Set(tasks.map(t=>t.user))];
+
+    document.getElementById("usersCount").innerText=users.length;
+
+    document.getElementById("adminTasks").innerText=tasks.length;
+
+    document.getElementById("adminDone").innerText=
+    tasks.filter(t=>t.done).length;
+
+    document.getElementById("adminPending").innerText=
+    tasks.filter(t=>!t.done).length;
+
+    document.getElementById("usersTable").innerHTML=
+    users.map(user=>`
+    <tr>
+    <td>${escapeHTML(user)}</td>
+    <td>${escapeHTML(user)}</td>
+    <td>${tasks.filter(t=>t.user===user).length}</td>
+    </tr>
+    `).join("");
+
+    document.getElementById("adminTaskTable").innerHTML=
+    tasks.map(t=>`
+    <tr>
+    <td>${escapeHTML(t.user)}</td>
+    <td>${escapeHTML(t.name)}</td>
+    <td>${escapeHTML(t.priority)}</td>
+    <td>${t.done?'Completed':'Pending'}</td>
+    </tr>
+    `).join("");
+
+    document.getElementById("admin").scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+// إظهار زر الإدارة للمالك في النسخة التجريبية
+if(currentUser===ADMIN_EMAIL){
+    document.getElementById("adminLink").style.display="block";
+}
+
+render();
+
+</script>
+
+</body>
+</html>
